@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日挑战打卡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>每日挑战打卡</h1>
+    <nav>
+      <button class="nav-btn active" data-view="home">挑战列表</button>
+      <button class="nav-btn" data-view="create">发起挑战</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="challenge-list">
+        <div class="empty-state" id="empty-list">
+          <p>暂无挑战，快来发起第一个吧！</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-create" class="view">
+      <form id="create-form" class="card">
+        <h2>发起挑战</h2>
+        <label>
+          标题
+          <input type="text" name="title" required maxlength="50" placeholder="例如：每天阅读30分钟">
+        </label>
+        <label>
+          描述
+          <textarea name="description" maxlength="200" placeholder="描述一下这个挑战的目标和规则"></textarea>
+        </label>
+        <label>
+          持续天数
+          <input type="number" name="days" required min="1" max="365" value="30">
+        </label>
+        <button type="submit" class="btn-primary">发起挑战</button>
+      </form>
+    </section>
+
+    <section id="view-detail" class="view">
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
